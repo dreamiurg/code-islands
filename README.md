@@ -49,3 +49,7 @@ Builds two throwaway repos, renders both cuts, and checks that the private name 
 ## License
 
 MIT
+
+---
+
+Made by [@dreamiurg](https://dreamiurg.net) in Seattle. If this saved you some time, you can [buy me a coffee](https://ko-fi.com/dreamiurg).
