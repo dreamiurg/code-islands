@@ -12,9 +12,11 @@ skip = {r.replace('/', '__') for r in CFG.get('exclude_repos', [])}
 src = [(os.path.basename(p)[:-4].split('__', 1)[1], p, vis.get(os.path.basename(p)[:-4], {}).get('private', True))
        for p in glob.glob('repos/*.git') if os.path.basename(p)[:-4] not in skip]
 src += [(os.path.basename(p.rstrip('/')), p, True) for p in map(os.path.expanduser, CFG.get('local_repos', []))]
+# git reads a bare date as that date at the current time of day, so pass midnight in the user's timezone
+MIDNIGHT = int(dt.datetime.fromisoformat(SINCE).replace(tzinfo=common.TZ).timestamp())
 seen, commits, log, private = set(), [], [], collections.defaultdict(bool)
 for repo, path, priv in sorted(src):
-    out = subprocess.run(['git', '-C', path, 'log', f'--since={SINCE}', '--no-merges', '--no-renames', '--numstat', '--raw',
+    out = subprocess.run(['git', '-C', path, 'log', f'--since={MIDNIGHT}', '--no-merges', '--no-renames', '--numstat', '--raw',
                           '--format=%x01%H%x02%at%x02%an|%ae%x02%B%x03', 'HEAD'], capture_output=True, text=True, errors='replace').stdout
     for rec in out.split('\x01')[1:]:
         h, at, who, rest = rec.split('\x02', 3)

@@ -28,5 +28,10 @@
   {"date": "2026-09-22", "name": "Opus 5.5", "vendor": "anthropic"},
   {"date": "2026-09-28", "name": "Sonnet 5.5", "vendor": "anthropic"},
   {"date": "2026-10-07", "name": "Haiku 5.5", "vendor": "anthropic"},
-  {"date": "2026-10-07", "name": "GPT-6 Instant", "vendor": "openai"}
+  {"date": "2026-10-07", "name": "GPT-6 Instant", "vendor": "openai"},
+  {"date": "2026-11-09", "name": "Fable 5.2", "vendor": "anthropic"},
+  {"date": "2026-11-17", "name": "GPT-6.2", "vendor": "openai"},
+  {"date": "2026-12-11", "name": "GPT-6.3 Astra", "vendor": "openai"},
+  {"date": "2026-12-21", "name": "Opus 5.6", "vendor": "anthropic"},
+  {"date": "2026-12-21", "name": "Sonnet 5.6", "vendor": "anthropic"}
 ]
